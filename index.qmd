@@ -1,0 +1,353 @@
+---
+title: "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)"
+subtitle: "Actividad 15.1 y 15.2 - Indicadores municipales"
+author:
+  - name: Edison Rivera Rivera
+    affiliation: Escuela Superior de Administración Pública
+  - name: Katerine Petrel Bernal
+  - name: Antonio Jaraba
+  - name: Adriana Constanza Rodriguez
+  - name: Yesica Lorena Jaramillo
+date: "2026-12-05"
+lang: es
+format:
+  html:
+    theme: cosmo
+    title-block-banner: "#99B5E5"
+    toc: true
+    toc-title: "Tabla de contenidos"
+---
+
+# Introducción
+El presente trabajo tiene como finalidad aplicar el Análisis de Componentes Principales (ACP) en el contexto de la Administración Pública, con el propósito de comprender cómo esta técnica estadística permite reducir la cantidad de variables, identificar patrones y facilitar la interpretación de indicadores municipales para la toma de decisiones.
+
+El desarrollo del trabajo comprende una actividad conceptual y un ejercicio práctico mediante el uso de RStudio.
+
+# 15.1. Comprensión conceptual
+
+## 1. ¿En qué consiste el ACP?
+
+Es una técnica estadística que permite resumir muchas variables en pocos componentes, conservando la mayor cantidad posible de información.
+
+## 2. ¿Para qué reducir las dimensiones?
+
+Para facilitar el análisis, evitar información repetida y comprender mejor las diferencias entre los datos.
+
+## 3. Diferencia entre variables originales y componentes principales
+
+Una variable original es un dato que medimos directamente, como la pobreza o el desempleo. Un componente principal combina varias variables mediante un procedimiento matemático.
+
+## 4. ¿Qué indican los valores propios?
+
+Indican cuánta variabilidad recoge cada componente principal.
+
+## 5. ¿Cómo obtener la proporción de varianza explicada?
+
+Se divide el valor propio del componente entre la suma de todos los valores propios. Para expresarlo en porcentaje se multiplica por 100.
+
+## 6. ¿Cómo se interpretan las cargas?
+
+Permiten conocer el peso y la dirección de cada variable dentro de un componente.
+
+## 7. ¿Qué significan las puntuaciones?
+
+Son los resultados individuales de cada observación en los nuevos componentes. Por ejemplo, permiten comparar los perfiles de diferentes municipios.
+
+## 8. ¿Para qué estandarizar las variables?
+
+Para evitar que indicadores como la inversión en pesos tengan una influencia excesiva frente a otros medidos en porcentajes.
+
+## 9. ¿Para qué sirve el gráfico de sedimentación?
+
+Muestra los valores propios ordenados y ayuda a decidir cuántos componentes conservar.
+
+## 10. ¿Por qué el ACP no demuestra causalidad?
+
+Porque identifica patrones y asociaciones estadísticas, pero no demuestra que una variable sea la causa de otra.
+# 15.2. PCA de indicadores municipales
+
+## Preparación del entorno de trabajo
+
+```{r}
+library(tidyverse)
+library(factoextra)
+library(corrplot)
+```
+
+## Construcción de la base de datos
+
+```{r}
+set.seed(2026)
+
+n <- 100
+
+condicion <- rnorm(n)
+
+datos_municipios <- tibble(
+  municipio = paste("Municipio", sprintf("%03d", 1:n)),
+  pobreza = 28 - 8 * condicion + rnorm(n, 0, 4),
+  cobertura_educativa = 78 + 6 * condicion + rnorm(n, 0, 4),
+  cobertura_acueducto = 70 + 10 * condicion + rnorm(n, 0, 6),
+  cobertura_alcantarillado = 62 + 11 * condicion + rnorm(n, 0, 7),
+  acceso_salud = 76 + 5 * condicion + rnorm(n, 0, 4),
+  desempleo = 12 - 2.5 * condicion + rnorm(n, 0, 1.8),
+  inversion_social = 650 + 100 * condicion + rnorm(n, 0, 80)
+) %>%
+  mutate(
+    across(
+      c(pobreza, cobertura_educativa, cobertura_acueducto,
+        cobertura_alcantarillado, acceso_salud, desempleo),
+      ~ pmin(pmax(.x, 0), 100)
+    ),
+    inversion_social = pmax(inversion_social, 50)
+  )
+
+head(datos_municipios)
+```
+
+## Exploración inicial de los datos
+
+```{r}
+glimpse(datos_municipios)
+summary(datos_municipios)
+colSums(is.na(datos_municipios))
+```
+
+## Selección de variables
+
+```{r}
+indicadores <- datos_municipios %>%
+  select(
+    pobreza,
+    cobertura_educativa,
+    cobertura_acueducto,
+    cobertura_alcantarillado,
+    acceso_salud,
+    desempleo,
+    inversion_social
+  )
+```
+
+## Matriz de correlaciones
+
+```{r}
+matriz_cor <- cor(indicadores)
+
+round(matriz_cor, 2)
+
+corrplot(
+  matriz_cor,
+  method = "color",
+  type = "upper",
+  addCoef.col = "black",
+  tl.col = "black",
+  tl.srt = 45
+)
+```
+
+### Interpretación de la matriz de correlaciones
+
+Los resultados permiten observar que los municipios simulados con mayores niveles de pobreza tienden a presentar menores coberturas en educación, acueducto, alcantarillado y acceso a la salud.
+
+También se evidencia una relación positiva entre la pobreza y el desempleo, con una correlación de 0.76.
+
+Desde la Administración Pública, estas relaciones permiten comprender que las necesidades de los municipios están relacionadas entre sí y que resulta importante analizarlas de manera integral para orientar la inversión social y la toma de decisiones.
+
+Las correlaciones encontradas justifican la aplicación del Análisis de Componentes Principales, debido a que existe información relacionada entre los diferentes indicadores.
+
+## Aplicación del Análisis de Componentes Principales
+
+### Estandarización y ajuste del modelo
+
+```{r}
+modelo_pca <- prcomp(
+  indicadores,
+  center = TRUE,
+  scale. = TRUE
+)
+
+modelo_pca
+```
+
+### Varianza explicada por los componentes
+
+```{r}
+summary(modelo_pca)
+```
+
+### Valores propios
+
+```{r}
+valores_propios <- modelo_pca$sdev^2
+
+valores_propios
+```
+
+### Gráfico de sedimentación
+
+```{r}
+fviz_eig(
+  modelo_pca,
+  addlabels = TRUE,
+  ylim = c(0, 100)
+)
+```
+### Interpretación del gráfico de sedimentación
+
+El primer componente principal explica el 74.1% de la varianza total, mientras que el segundo componente explica el 6.5%.
+
+En conjunto, los dos primeros componentes explican aproximadamente el 80.6% de la variabilidad de los indicadores municipales.
+
+Según el criterio de Kaiser, solamente el primer componente presenta un valor propio superior a uno. Sin embargo, se pueden conservar dos componentes si se busca superar el 80% de varianza acumulada y facilitar la representación gráfica.
+
+Desde la Administración Pública, esta reducción permite simplificar el análisis de los indicadores municipales y facilitar la identificación de patrones sociales y económicos.
+
+## Interpretación de los componentes principales
+
+### Gráfico de variables
+
+```{r}
+fviz_pca_var(
+  modelo_pca,
+  col.var = "contrib",
+  gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
+  repel = TRUE
+)
+```
+
+### Interpretación del gráfico de variables
+
+El gráfico muestra una relación positiva entre la pobreza y el desempleo, mientras que estas variables presentan una relación negativa con la cobertura educativa, el acceso a la salud, los servicios públicos y la inversión social.
+
+El primer componente principal puede interpretarse como un indicador de vulnerabilidad socioeconómica municipal.
+
+Desde la Administración Pública, este análisis permite identificar patrones que pueden orientar la priorización de recursos y la formulación de políticas públicas.
+
+Es importante aclarar que estos resultados corresponden a una base de datos simulada con fines académicos.
+
+### Gráfico de individuos
+
+```{r}
+fviz_pca_ind(
+  modelo_pca,
+  geom.ind = "point",
+  col.ind = "cos2",
+  gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
+  repel = TRUE
+)
+```
+
+### Interpretación del gráfico de individuos
+
+Cada punto representa un municipio de la base de datos simulada. Los municipios que se encuentran cerca presentan características socioeconómicas similares.
+
+Los municipios ubicados hacia la derecha tienden a presentar mayores niveles de pobreza y desempleo, mientras que los ubicados hacia la izquierda tienden a presentar mejores condiciones de cobertura y acceso a servicios.
+
+Los colores indican la calidad de representación de cada municipio en los dos primeros componentes principales. Los tonos rojos representan una mayor calidad de representación y los azules una menor.
+
+Desde la Administración Pública, este análisis permite comprender las diferencias territoriales y orientar la priorización de la inversión social.
+
+### Biplot de componentes principales
+
+```{r}
+fviz_pca_biplot(
+  modelo_pca,
+  repel = TRUE,
+  col.var = "red",
+  col.ind = "steelblue"
+)
+```
+
+### Interpretación del Biplot
+
+El Biplot permite observar de manera conjunta los municipios y los indicadores socioeconómicos.
+
+Los municipios 6, 15, 67 y 91 se encuentran hacia el lado positivo del primer componente, asociado con mayores niveles de pobreza y desempleo.
+
+Por otra parte, los municipios 77, 90 y 68 se encuentran hacia el lado negativo, asociado con mejores condiciones de cobertura y acceso a servicios.
+
+Los dos primeros componentes explican aproximadamente el 80.6% de la variabilidad total.
+
+Este ejercicio permite comprender cómo el ACP puede apoyar la identificación de desigualdades territoriales y la toma de decisiones en la Administración Pública, teniendo presente que los datos utilizados son simulados.
+
+## Puntuaciones de los municipios
+
+### Obtener puntuaciones
+
+```{r}
+puntuaciones <- as.data.frame(modelo_pca$x)
+
+puntuaciones$municipio <- datos_municipios$municipio
+
+head(puntuaciones)
+```
+
+### Interpretación de las puntuaciones
+
+Las puntuaciones permiten identificar la posición de cada municipio dentro de los componentes principales.
+
+Por ejemplo, el municipio 6 presenta una puntuación de 5.68 en el primer componente, lo que indica una tendencia hacia condiciones de mayor vulnerabilidad socioeconómica.
+
+Por el contrario, el municipio 1 presenta una puntuación de -1.55, asociada con condiciones relativamente más favorables.
+
+Estas puntuaciones permiten comparar los municipios simulados y reconocer sus diferencias territoriales.
+
+### Ordenamiento de los municipios según PC1
+
+```{r}
+puntuaciones %>%
+  select(municipio, PC1) %>%
+  arrange(desc(PC1)) %>%
+  head(10)
+```
+
+### Interpretación del ordenamiento
+
+Los resultados muestran que los municipios 006, 015 y 091 presentan las mayores puntuaciones en el primer componente principal, con valores de 5.68, 5.44 y 4.71, respectivamente.
+
+Estos municipios simulados presentan una tendencia hacia mayores condiciones de vulnerabilidad socioeconómica.
+
+Desde la Administración Pública, este tipo de análisis puede servir como herramienta de apoyo para identificar territorios que requieren mayor atención institucional y priorización de recursos públicos.
+
+### Municipios con menores puntuaciones en PC1
+
+```{r}
+puntuaciones %>%
+  select(municipio, PC1, PC2) %>%
+  arrange(PC1) %>%
+  head(10)
+```
+### Interpretación de las puntuaciones bajas
+
+Los municipios 077, 030 y 090 presentan las menores puntuaciones en el primer componente principal. En este ejercicio simulado, estos municipios se asocian con mejores condiciones de cobertura de servicios públicos, educación, salud e inversión social, así como menores niveles de pobreza y desempleo.
+
+Esta comparación permite identificar diferencias entre los territorios y comprender cómo el análisis de componentes principales puede apoyar la toma de decisiones en la planeación territorial.
+
+## Cargas de los dos primeros componentes principales
+
+```{r}
+round(modelo_pca$rotation[, 1:2], 3)
+```
+### Interpretación del primer componente principal (PC1)
+
+El primer componente principal explica el 74.1% de la variabilidad de los datos. Se observa que la pobreza y el desempleo tienen valores positivos, mientras que la cobertura educativa, el acueducto, el alcantarillado, el acceso a la salud y la inversión social presentan valores negativos.
+
+Por lo tanto, este componente permite diferenciar los municipios simulados según sus condiciones de bienestar y vulnerabilidad socioeconómica.
+
+### Interpretación del segundo componente principal (PC2)
+
+El segundo componente principal explica el 6.5% de la variabilidad. Las variables con mayores cargas positivas son la cobertura de alcantarillado y la inversión social, mientras que el acceso a la salud presenta la mayor carga negativa.
+
+Este componente permite identificar diferencias adicionales relacionadas con la infraestructura, la inversión social y el acceso a los servicios de salud.
+
+En conjunto, los dos primeros componentes explican aproximadamente el 80.6% de la variabilidad total de los datos.
+
+## Conclusiones
+
+El análisis de componentes principales permitió reducir siete indicadores municipales a dos componentes que explican aproximadamente el 80.6% de la variabilidad total de los datos.
+
+Mediante este ejercicio se logró identificar la relación entre la pobreza, el desempleo, la cobertura de servicios públicos, la educación, la salud y la inversión social.
+
+Desde la Administración Pública Territorial, esta herramienta puede facilitar la identificación de necesidades, la priorización de recursos públicos y la formulación de políticas públicas orientadas a disminuir las desigualdades territoriales.
+
+Es importante aclarar que la base de datos utilizada corresponde a 100 municipios simulados con fines académicos. Por lo tanto, los resultados no representan las condiciones reales de ningún municipio colombiano, pero permiten comprender la aplicación de esta metodología en la gestión pública territorial.

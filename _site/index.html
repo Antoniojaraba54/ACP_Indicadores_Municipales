@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Edison Rivera Rivera">
+<meta name="author" content="Katerine Petrel Bernal">
+<meta name="author" content="Antonio Jaraba">
+<meta name="author" content="Adriana Constanza Rodriguez">
+<meta name="author" content="Yesica Lorena Jaramillo">
+
+<title>ANÁLISIS DE COMPONENTES PRINCIPALES (ACP) – ACP_Indicadores_Municipales</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>
+
+      .quarto-title-block .quarto-title-banner {
+        background: #99B5E5;
+      }
+</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">ACP_Indicadores_Municipales</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)</h1>
+            <p class="subtitle lead">Actividad 15.1 y 15.2 - Indicadores municipales</p>
+                      </div>
+  </div>
+    
+  <div class="quarto-title-meta-author">
+    <div class="quarto-title-meta-heading">Autores/as</div>
+    <div class="quarto-title-meta-heading">Afiliación</div>
+    
+      <div class="quarto-title-meta-contents">
+      <p class="author">Edison Rivera Rivera </p>
+    </div>
+    <div class="quarto-title-meta-contents">
+          <p class="affiliation">
+              Escuela Superior de Administración Pública
+            </p>
+        </div>
+      <div class="quarto-title-meta-contents">
+      <p class="author">Katerine Petrel Bernal </p>
+    </div>
+    <div class="quarto-title-meta-contents">
+        </div>
+      <div class="quarto-title-meta-contents">
+      <p class="author">Antonio Jaraba </p>
+    </div>
+    <div class="quarto-title-meta-contents">
+        </div>
+      <div class="quarto-title-meta-contents">
+      <p class="author">Adriana Constanza Rodriguez </p>
+    </div>
+    <div class="quarto-title-meta-contents">
+        </div>
+      <div class="quarto-title-meta-contents">
+      <p class="author">Yesica Lorena Jaramillo </p>
+    </div>
+    <div class="quarto-title-meta-contents">
+        </div>
+    </div>
+
+  <div class="quarto-title-meta">
+
+        
+      <div>
+      <div class="quarto-title-meta-heading">Fecha de publicación</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">5 de diciembre de 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#introducción" id="toc-introducción" class="nav-link active" data-scroll-target="#introducción">Introducción</a></li>
+  <li><a href="#comprensión-conceptual" id="toc-comprensión-conceptual" class="nav-link" data-scroll-target="#comprensión-conceptual">15.1. Comprensión conceptual</a>
+  <ul class="collapse">
+  <li><a href="#en-qué-consiste-el-acp" id="toc-en-qué-consiste-el-acp" class="nav-link" data-scroll-target="#en-qué-consiste-el-acp">1. ¿En qué consiste el ACP?</a></li>
+  <li><a href="#para-qué-reducir-las-dimensiones" id="toc-para-qué-reducir-las-dimensiones" class="nav-link" data-scroll-target="#para-qué-reducir-las-dimensiones">2. ¿Para qué reducir las dimensiones?</a></li>
+  <li><a href="#diferencia-entre-variables-originales-y-componentes-principales" id="toc-diferencia-entre-variables-originales-y-componentes-principales" class="nav-link" data-scroll-target="#diferencia-entre-variables-originales-y-componentes-principales">3. Diferencia entre variables originales y componentes principales</a></li>
+  <li><a href="#qué-indican-los-valores-propios" id="toc-qué-indican-los-valores-propios" class="nav-link" data-scroll-target="#qué-indican-los-valores-propios">4. ¿Qué indican los valores propios?</a></li>
+  <li><a href="#cómo-obtener-la-proporción-de-varianza-explicada" id="toc-cómo-obtener-la-proporción-de-varianza-explicada" class="nav-link" data-scroll-target="#cómo-obtener-la-proporción-de-varianza-explicada">5. ¿Cómo obtener la proporción de varianza explicada?</a></li>
+  <li><a href="#cómo-se-interpretan-las-cargas" id="toc-cómo-se-interpretan-las-cargas" class="nav-link" data-scroll-target="#cómo-se-interpretan-las-cargas">6. ¿Cómo se interpretan las cargas?</a></li>
+  <li><a href="#qué-significan-las-puntuaciones" id="toc-qué-significan-las-puntuaciones" class="nav-link" data-scroll-target="#qué-significan-las-puntuaciones">7. ¿Qué significan las puntuaciones?</a></li>
+  <li><a href="#para-qué-estandarizar-las-variables" id="toc-para-qué-estandarizar-las-variables" class="nav-link" data-scroll-target="#para-qué-estandarizar-las-variables">8. ¿Para qué estandarizar las variables?</a></li>
+  <li><a href="#para-qué-sirve-el-gráfico-de-sedimentación" id="toc-para-qué-sirve-el-gráfico-de-sedimentación" class="nav-link" data-scroll-target="#para-qué-sirve-el-gráfico-de-sedimentación">9. ¿Para qué sirve el gráfico de sedimentación?</a></li>
+  <li><a href="#por-qué-el-acp-no-demuestra-causalidad" id="toc-por-qué-el-acp-no-demuestra-causalidad" class="nav-link" data-scroll-target="#por-qué-el-acp-no-demuestra-causalidad">10. ¿Por qué el ACP no demuestra causalidad?</a></li>
+  <li><a href="#preparación-del-entorno-de-trabajo" id="toc-preparación-del-entorno-de-trabajo" class="nav-link" data-scroll-target="#preparación-del-entorno-de-trabajo">Preparación del entorno de trabajo</a></li>
+  <li><a href="#construcción-de-la-base-de-datos" id="toc-construcción-de-la-base-de-datos" class="nav-link" data-scroll-target="#construcción-de-la-base-de-datos">Construcción de la base de datos</a></li>
+  <li><a href="#exploración-inicial-de-los-datos" id="toc-exploración-inicial-de-los-datos" class="nav-link" data-scroll-target="#exploración-inicial-de-los-datos">Exploración inicial de los datos</a></li>
+  <li><a href="#selección-de-variables" id="toc-selección-de-variables" class="nav-link" data-scroll-target="#selección-de-variables">Selección de variables</a></li>
+  <li><a href="#matriz-de-correlaciones" id="toc-matriz-de-correlaciones" class="nav-link" data-scroll-target="#matriz-de-correlaciones">Matriz de correlaciones</a>
+  <ul class="collapse">
+  <li><a href="#interpretación-de-la-matriz-de-correlaciones" id="toc-interpretación-de-la-matriz-de-correlaciones" class="nav-link" data-scroll-target="#interpretación-de-la-matriz-de-correlaciones">Interpretación de la matriz de correlaciones</a></li>
+  </ul></li>
+  <li><a href="#aplicación-del-análisis-de-componentes-principales" id="toc-aplicación-del-análisis-de-componentes-principales" class="nav-link" data-scroll-target="#aplicación-del-análisis-de-componentes-principales">Aplicación del Análisis de Componentes Principales</a>
+  <ul class="collapse">
+  <li><a href="#estandarización-y-ajuste-del-modelo" id="toc-estandarización-y-ajuste-del-modelo" class="nav-link" data-scroll-target="#estandarización-y-ajuste-del-modelo">Estandarización y ajuste del modelo</a></li>
+  <li><a href="#varianza-explicada-por-los-componentes" id="toc-varianza-explicada-por-los-componentes" class="nav-link" data-scroll-target="#varianza-explicada-por-los-componentes">Varianza explicada por los componentes</a></li>
+  <li><a href="#valores-propios" id="toc-valores-propios" class="nav-link" data-scroll-target="#valores-propios">Valores propios</a></li>
+  <li><a href="#gráfico-de-sedimentación" id="toc-gráfico-de-sedimentación" class="nav-link" data-scroll-target="#gráfico-de-sedimentación">Gráfico de sedimentación</a></li>
+  <li><a href="#interpretación-del-gráfico-de-sedimentación" id="toc-interpretación-del-gráfico-de-sedimentación" class="nav-link" data-scroll-target="#interpretación-del-gráfico-de-sedimentación">Interpretación del gráfico de sedimentación</a></li>
+  </ul></li>
+  <li><a href="#interpretación-de-los-componentes-principales" id="toc-interpretación-de-los-componentes-principales" class="nav-link" data-scroll-target="#interpretación-de-los-componentes-principales">Interpretación de los componentes principales</a>
+  <ul class="collapse">
+  <li><a href="#gráfico-de-variables" id="toc-gráfico-de-variables" class="nav-link" data-scroll-target="#gráfico-de-variables">Gráfico de variables</a></li>
+  <li><a href="#interpretación-del-gráfico-de-variables" id="toc-interpretación-del-gráfico-de-variables" class="nav-link" data-scroll-target="#interpretación-del-gráfico-de-variables">Interpretación del gráfico de variables</a></li>
+  <li><a href="#gráfico-de-individuos" id="toc-gráfico-de-individuos" class="nav-link" data-scroll-target="#gráfico-de-individuos">Gráfico de individuos</a></li>
+  <li><a href="#interpretación-del-gráfico-de-individuos" id="toc-interpretación-del-gráfico-de-individuos" class="nav-link" data-scroll-target="#interpretación-del-gráfico-de-individuos">Interpretación del gráfico de individuos</a></li>
+  <li><a href="#biplot-de-componentes-principales" id="toc-biplot-de-componentes-principales" class="nav-link" data-scroll-target="#biplot-de-componentes-principales">Biplot de componentes principales</a></li>
+  <li><a href="#interpretación-del-biplot" id="toc-interpretación-del-biplot" class="nav-link" data-scroll-target="#interpretación-del-biplot">Interpretación del Biplot</a></li>
+  </ul></li>
+  <li><a href="#puntuaciones-de-los-municipios" id="toc-puntuaciones-de-los-municipios" class="nav-link" data-scroll-target="#puntuaciones-de-los-municipios">Puntuaciones de los municipios</a>
+  <ul class="collapse">
+  <li><a href="#obtener-puntuaciones" id="toc-obtener-puntuaciones" class="nav-link" data-scroll-target="#obtener-puntuaciones">Obtener puntuaciones</a></li>
+  <li><a href="#interpretación-de-las-puntuaciones" id="toc-interpretación-de-las-puntuaciones" class="nav-link" data-scroll-target="#interpretación-de-las-puntuaciones">Interpretación de las puntuaciones</a></li>
+  <li><a href="#ordenamiento-de-los-municipios-según-pc1" id="toc-ordenamiento-de-los-municipios-según-pc1" class="nav-link" data-scroll-target="#ordenamiento-de-los-municipios-según-pc1">Ordenamiento de los municipios según PC1</a></li>
+  <li><a href="#interpretación-del-ordenamiento" id="toc-interpretación-del-ordenamiento" class="nav-link" data-scroll-target="#interpretación-del-ordenamiento">Interpretación del ordenamiento</a></li>
+  <li><a href="#municipios-con-menores-puntuaciones-en-pc1" id="toc-municipios-con-menores-puntuaciones-en-pc1" class="nav-link" data-scroll-target="#municipios-con-menores-puntuaciones-en-pc1">Municipios con menores puntuaciones en PC1</a></li>
+  <li><a href="#interpretación-de-las-puntuaciones-bajas" id="toc-interpretación-de-las-puntuaciones-bajas" class="nav-link" data-scroll-target="#interpretación-de-las-puntuaciones-bajas">Interpretación de las puntuaciones bajas</a></li>
+  </ul></li>
+  <li><a href="#cargas-de-los-dos-primeros-componentes-principales" id="toc-cargas-de-los-dos-primeros-componentes-principales" class="nav-link" data-scroll-target="#cargas-de-los-dos-primeros-componentes-principales">Cargas de los dos primeros componentes principales</a>
+  <ul class="collapse">
+  <li><a href="#interpretación-del-primer-componente-principal-pc1" id="toc-interpretación-del-primer-componente-principal-pc1" class="nav-link" data-scroll-target="#interpretación-del-primer-componente-principal-pc1">Interpretación del primer componente principal (PC1)</a></li>
+  <li><a href="#interpretación-del-segundo-componente-principal-pc2" id="toc-interpretación-del-segundo-componente-principal-pc2" class="nav-link" data-scroll-target="#interpretación-del-segundo-componente-principal-pc2">Interpretación del segundo componente principal (PC2)</a></li>
+  </ul></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">Conclusiones</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<section id="introducción" class="level1">
+<h1>Introducción</h1>
+<p>El presente trabajo tiene como finalidad aplicar el Análisis de Componentes Principales (ACP) en el contexto de la Administración Pública, con el propósito de comprender cómo esta técnica estadística permite reducir la cantidad de variables, identificar patrones y facilitar la interpretación de indicadores municipales para la toma de decisiones.</p>
+<p>El desarrollo del trabajo comprende una actividad conceptual y un ejercicio práctico mediante el uso de RStudio.</p>
+</section>
+<section id="comprensión-conceptual" class="level1">
+<h1>15.1. Comprensión conceptual</h1>
+<section id="en-qué-consiste-el-acp" class="level2">
+<h2 class="anchored" data-anchor-id="en-qué-consiste-el-acp">1. ¿En qué consiste el ACP?</h2>
+<p>Es una técnica estadística que permite resumir muchas variables en pocos componentes, conservando la mayor cantidad posible de información.</p>
+</section>
+<section id="para-qué-reducir-las-dimensiones" class="level2">
+<h2 class="anchored" data-anchor-id="para-qué-reducir-las-dimensiones">2. ¿Para qué reducir las dimensiones?</h2>
+<p>Para facilitar el análisis, evitar información repetida y comprender mejor las diferencias entre los datos.</p>
+</section>
+<section id="diferencia-entre-variables-originales-y-componentes-principales" class="level2">
+<h2 class="anchored" data-anchor-id="diferencia-entre-variables-originales-y-componentes-principales">3. Diferencia entre variables originales y componentes principales</h2>
+<p>Una variable original es un dato que medimos directamente, como la pobreza o el desempleo. Un componente principal combina varias variables mediante un procedimiento matemático.</p>
+</section>
+<section id="qué-indican-los-valores-propios" class="level2">
+<h2 class="anchored" data-anchor-id="qué-indican-los-valores-propios">4. ¿Qué indican los valores propios?</h2>
+<p>Indican cuánta variabilidad recoge cada componente principal.</p>
+</section>
+<section id="cómo-obtener-la-proporción-de-varianza-explicada" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-obtener-la-proporción-de-varianza-explicada">5. ¿Cómo obtener la proporción de varianza explicada?</h2>
+<p>Se divide el valor propio del componente entre la suma de todos los valores propios. Para expresarlo en porcentaje se multiplica por 100.</p>
+</section>
+<section id="cómo-se-interpretan-las-cargas" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-se-interpretan-las-cargas">6. ¿Cómo se interpretan las cargas?</h2>
+<p>Permiten conocer el peso y la dirección de cada variable dentro de un componente.</p>
+</section>
+<section id="qué-significan-las-puntuaciones" class="level2">
+<h2 class="anchored" data-anchor-id="qué-significan-las-puntuaciones">7. ¿Qué significan las puntuaciones?</h2>
+<p>Son los resultados individuales de cada observación en los nuevos componentes. Por ejemplo, permiten comparar los perfiles de diferentes municipios.</p>
+</section>
+<section id="para-qué-estandarizar-las-variables" class="level2">
+<h2 class="anchored" data-anchor-id="para-qué-estandarizar-las-variables">8. ¿Para qué estandarizar las variables?</h2>
+<p>Para evitar que indicadores como la inversión en pesos tengan una influencia excesiva frente a otros medidos en porcentajes.</p>
+</section>
+<section id="para-qué-sirve-el-gráfico-de-sedimentación" class="level2">
+<h2 class="anchored" data-anchor-id="para-qué-sirve-el-gráfico-de-sedimentación">9. ¿Para qué sirve el gráfico de sedimentación?</h2>
+<p>Muestra los valores propios ordenados y ayuda a decidir cuántos componentes conservar.</p>
+</section>
+<section id="por-qué-el-acp-no-demuestra-causalidad" class="level2">
+<h2 class="anchored" data-anchor-id="por-qué-el-acp-no-demuestra-causalidad">10. ¿Por qué el ACP no demuestra causalidad?</h2>
+<p>Porque identifica patrones y asociaciones estadísticas, pero no demuestra que una variable sea la causa de otra. # 15.2. PCA de indicadores municipales</p>
+</section>
+<section id="preparación-del-entorno-de-trabajo" class="level2">
+<h2 class="anchored" data-anchor-id="preparación-del-entorno-de-trabajo">Preparación del entorno de trabajo</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.4     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(factoextra)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Welcome to factoextra!
+Want to learn more? See two factoextra-related books at https://www.datanovia.com/library/principal-component-methods</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>corrplot 0.95 loaded</code></pre>
+</div>
+</div>
+</section>
+<section id="construcción-de-la-base-de-datos" class="level2">
+<h2 class="anchored" data-anchor-id="construcción-de-la-base-de-datos">Construcción de la base de datos</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>condicion <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>datos_municipios <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">municipio =</span> <span class="fu">paste</span>(<span class="st">"Municipio"</span>, <span class="fu">sprintf</span>(<span class="st">"%03d"</span>, <span class="dv">1</span><span class="sc">:</span>n)),</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">pobreza =</span> <span class="dv">28</span> <span class="sc">-</span> <span class="dv">8</span> <span class="sc">*</span> condicion <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">4</span>),</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">cobertura_educativa =</span> <span class="dv">78</span> <span class="sc">+</span> <span class="dv">6</span> <span class="sc">*</span> condicion <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">4</span>),</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">cobertura_acueducto =</span> <span class="dv">70</span> <span class="sc">+</span> <span class="dv">10</span> <span class="sc">*</span> condicion <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">6</span>),</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">cobertura_alcantarillado =</span> <span class="dv">62</span> <span class="sc">+</span> <span class="dv">11</span> <span class="sc">*</span> condicion <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">7</span>),</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">acceso_salud =</span> <span class="dv">76</span> <span class="sc">+</span> <span class="dv">5</span> <span class="sc">*</span> condicion <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">4</span>),</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">desempleo =</span> <span class="dv">12</span> <span class="sc">-</span> <span class="fl">2.5</span> <span class="sc">*</span> condicion <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fl">1.8</span>),</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">inversion_social =</span> <span class="dv">650</span> <span class="sc">+</span> <span class="dv">100</span> <span class="sc">*</span> condicion <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">80</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(pobreza, cobertura_educativa, cobertura_acueducto,</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        cobertura_alcantarillado, acceso_salud, desempleo),</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>      <span class="sc">~</span> <span class="fu">pmin</span>(<span class="fu">pmax</span>(.x, <span class="dv">0</span>), <span class="dv">100</span>)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">inversion_social =</span> <span class="fu">pmax</span>(inversion_social, <span class="dv">50</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(datos_municipios)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 8
+  municipio     pobreza cobertura_educativa cobertura_acueducto
+  &lt;chr&gt;           &lt;dbl&gt;               &lt;dbl&gt;               &lt;dbl&gt;
+1 Municipio 001    28.7                79.4                74.3
+2 Municipio 002    34.7                73.4                58.1
+3 Municipio 003    26.0                77.9                66.2
+4 Municipio 004    24.2                70.1                74.9
+5 Municipio 005    37.3                72.8                58.3
+6 Municipio 006    50.4                70.0                40.3
+# ℹ 4 more variables: cobertura_alcantarillado &lt;dbl&gt;, acceso_salud &lt;dbl&gt;,
+#   desempleo &lt;dbl&gt;, inversion_social &lt;dbl&gt;</code></pre>
+</div>
+</div>
+</section>
+<section id="exploración-inicial-de-los-datos" class="level2">
+<h2 class="anchored" data-anchor-id="exploración-inicial-de-los-datos">Exploración inicial de los datos</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(datos_municipios)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 100
+Columns: 8
+$ municipio                &lt;chr&gt; "Municipio 001", "Municipio 002", "Municipio …
+$ pobreza                  &lt;dbl&gt; 28.70035, 34.66215, 25.97496, 24.23139, 37.31…
+$ cobertura_educativa      &lt;dbl&gt; 79.39543, 73.35622, 77.91802, 70.06366, 72.84…
+$ cobertura_acueducto      &lt;dbl&gt; 74.31434, 58.10538, 66.24349, 74.90147, 58.29…
+$ cobertura_alcantarillado &lt;dbl&gt; 77.08473, 53.99237, 56.13593, 59.73648, 48.30…
+$ acceso_salud             &lt;dbl&gt; 83.30137, 71.92303, 75.54246, 80.86250, 72.48…
+$ desempleo                &lt;dbl&gt; 12.430376, 14.378584, 11.657826, 13.132779, 1…
+$ inversion_social         &lt;dbl&gt; 793.1361, 488.3714, 686.9882, 654.6323, 626.8…</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(datos_municipios)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     municipio      pobreza       cobertura_educativa cobertura_acueducto
+ Length   :100   Min.   : 3.569   Min.   :61.30       Min.   :32.46      
+ N.unique :100   1st Qu.:22.519   1st Qu.:72.76       1st Qu.:59.27      
+ N.blank  :  0   Median :28.885   Median :77.27       Median :68.17      
+ Min.nchar: 13   Mean   :29.270   Mean   :77.82       Mean   :68.56      
+ Max.nchar: 13   3rd Qu.:36.665   3rd Qu.:82.59       3rd Qu.:76.40      
+                 Max.   :50.376   Max.   :94.05       Max.   :97.21      
+ cobertura_alcantarillado  acceso_salud     desempleo      inversion_social
+ Min.   :20.32            Min.   :62.56   Min.   : 4.146   Min.   :278.5   
+ 1st Qu.:54.12            1st Qu.:72.38   1st Qu.: 9.759   1st Qu.:576.0   
+ Median :62.84            Median :75.67   Median :12.088   Median :654.5   
+ Mean   :61.91            Mean   :76.11   Mean   :11.910   Mean   :645.6   
+ 3rd Qu.:69.93            3rd Qu.:80.72   3rd Qu.:14.156   3rd Qu.:718.2   
+ Max.   :90.70            Max.   :92.06   Max.   :18.310   Max.   :859.8   </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(datos_municipios))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>               municipio                  pobreza      cobertura_educativa 
+                       0                        0                        0 
+     cobertura_acueducto cobertura_alcantarillado             acceso_salud 
+                       0                        0                        0 
+               desempleo         inversion_social 
+                       0                        0 </code></pre>
+</div>
+</div>
+</section>
+<section id="selección-de-variables" class="level2">
+<h2 class="anchored" data-anchor-id="selección-de-variables">Selección de variables</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>indicadores <span class="ot">&lt;-</span> datos_municipios <span class="sc">%&gt;%</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    pobreza,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    cobertura_educativa,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    cobertura_acueducto,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    cobertura_alcantarillado,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    acceso_salud,</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    desempleo,</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    inversion_social</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="matriz-de-correlaciones" class="level2">
+<h2 class="anchored" data-anchor-id="matriz-de-correlaciones">Matriz de correlaciones</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>matriz_cor <span class="ot">&lt;-</span> <span class="fu">cor</span>(indicadores)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(matriz_cor, <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                         pobreza cobertura_educativa cobertura_acueducto
+pobreza                     1.00               -0.77               -0.78
+cobertura_educativa        -0.77                1.00                0.72
+cobertura_acueducto        -0.78                0.72                1.00
+cobertura_alcantarillado   -0.66                0.66                0.65
+acceso_salud               -0.73                0.71                0.71
+desempleo                   0.76               -0.74               -0.73
+inversion_social           -0.70                0.66                0.70
+                         cobertura_alcantarillado acceso_salud desempleo
+pobreza                                     -0.66        -0.73      0.76
+cobertura_educativa                          0.66         0.71     -0.74
+cobertura_acueducto                          0.65         0.71     -0.73
+cobertura_alcantarillado                     1.00         0.62     -0.68
+acceso_salud                                 0.62         1.00     -0.73
+desempleo                                   -0.68        -0.73      1.00
+inversion_social                             0.68         0.61     -0.66
+                         inversion_social
+pobreza                             -0.70
+cobertura_educativa                  0.66
+cobertura_acueducto                  0.70
+cobertura_alcantarillado             0.68
+acceso_salud                         0.61
+desempleo                           -0.66
+inversion_social                     1.00</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">corrplot</span>(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  matriz_cor,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"color"</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"upper"</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">addCoef.col =</span> <span class="st">"black"</span>,</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">tl.col =</span> <span class="st">"black"</span>,</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">tl.srt =</span> <span class="dv">45</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="interpretación-de-la-matriz-de-correlaciones" class="level3">
+<h3 class="anchored" data-anchor-id="interpretación-de-la-matriz-de-correlaciones">Interpretación de la matriz de correlaciones</h3>
+<p>Los resultados permiten observar que los municipios simulados con mayores niveles de pobreza tienden a presentar menores coberturas en educación, acueducto, alcantarillado y acceso a la salud.</p>
+<p>También se evidencia una relación positiva entre la pobreza y el desempleo, con una correlación de 0.76.</p>
+<p>Desde la Administración Pública, estas relaciones permiten comprender que las necesidades de los municipios están relacionadas entre sí y que resulta importante analizarlas de manera integral para orientar la inversión social y la toma de decisiones.</p>
+<p>Las correlaciones encontradas justifican la aplicación del Análisis de Componentes Principales, debido a que existe información relacionada entre los diferentes indicadores.</p>
+</section>
+</section>
+<section id="aplicación-del-análisis-de-componentes-principales" class="level2">
+<h2 class="anchored" data-anchor-id="aplicación-del-análisis-de-componentes-principales">Aplicación del Análisis de Componentes Principales</h2>
+<section id="estandarización-y-ajuste-del-modelo" class="level3">
+<h3 class="anchored" data-anchor-id="estandarización-y-ajuste-del-modelo">Estandarización y ajuste del modelo</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>modelo_pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  indicadores,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">center =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">scale. =</span> <span class="cn">TRUE</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>modelo_pca</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Standard deviations (1, .., p=7):
+[1] 2.2780403 0.6743171 0.5930676 0.5353798 0.5148969 0.5007894 0.4489537
+
+Rotation (n x k) = (7 x 7):
+                                PC1         PC2          PC3         PC4
+pobreza                   0.3941441  0.16954794 -0.272242271 -0.17128666
+cobertura_educativa      -0.3834682 -0.21433731 -0.004933774  0.69274787
+cobertura_acueducto      -0.3859083 -0.07537188  0.388282454 -0.21415350
+cobertura_alcantarillado -0.3591759  0.58524192 -0.642463249  0.03001803
+acceso_salud             -0.3723636 -0.44434686 -0.282915943 -0.62783722
+desempleo                 0.3857820  0.20270772  0.238070713 -0.11111723
+inversion_social         -0.3635762  0.58188438  0.474993071 -0.19357647
+                                PC5         PC6         PC7
+pobreza                   0.1882721 -0.09186883  0.81765683
+cobertura_educativa       0.3467761  0.31474309  0.32828472
+cobertura_acueducto      -0.6387308  0.18608752  0.45405202
+cobertura_alcantarillado -0.2398108  0.22732860 -0.07507964
+acceso_salud              0.3717642  0.22642561 -0.01424826
+desempleo                 0.1012834  0.84900614 -0.09993678
+inversion_social          0.4799445 -0.18468909  0.04093755</code></pre>
+</div>
+</div>
+</section>
+<section id="varianza-explicada-por-los-componentes" class="level3">
+<h3 class="anchored" data-anchor-id="varianza-explicada-por-los-componentes">Varianza explicada por los componentes</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo_pca)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Importance of components:
+                          PC1     PC2     PC3     PC4     PC5     PC6     PC7
+Standard deviation     2.2780 0.67432 0.59307 0.53538 0.51490 0.50079 0.44895
+Proportion of Variance 0.7413 0.06496 0.05025 0.04095 0.03787 0.03583 0.02879
+Cumulative Proportion  0.7413 0.80631 0.85656 0.89750 0.93538 0.97121 1.00000</code></pre>
+</div>
+</div>
+</section>
+<section id="valores-propios" class="level3">
+<h3 class="anchored" data-anchor-id="valores-propios">Valores propios</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>valores_propios <span class="ot">&lt;-</span> modelo_pca<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>valores_propios</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5.1894674 0.4547036 0.3517292 0.2866316 0.2651188 0.2507900 0.2015594</code></pre>
+</div>
+</div>
+</section>
+<section id="gráfico-de-sedimentación" class="level3">
+<h3 class="anchored" data-anchor-id="gráfico-de-sedimentación">Gráfico de sedimentación</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_eig</span>(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  modelo_pca,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">addlabels =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="interpretación-del-gráfico-de-sedimentación" class="level3">
+<h3 class="anchored" data-anchor-id="interpretación-del-gráfico-de-sedimentación">Interpretación del gráfico de sedimentación</h3>
+<p>El primer componente principal explica el 74.1% de la varianza total, mientras que el segundo componente explica el 6.5%.</p>
+<p>En conjunto, los dos primeros componentes explican aproximadamente el 80.6% de la variabilidad de los indicadores municipales.</p>
+<p>Según el criterio de Kaiser, solamente el primer componente presenta un valor propio superior a uno. Sin embargo, se pueden conservar dos componentes si se busca superar el 80% de varianza acumulada y facilitar la representación gráfica.</p>
+<p>Desde la Administración Pública, esta reducción permite simplificar el análisis de los indicadores municipales y facilitar la identificación de patrones sociales y económicos.</p>
+</section>
+</section>
+<section id="interpretación-de-los-componentes-principales" class="level2">
+<h2 class="anchored" data-anchor-id="interpretación-de-los-componentes-principales">Interpretación de los componentes principales</h2>
+<section id="gráfico-de-variables" class="level3">
+<h3 class="anchored" data-anchor-id="gráfico-de-variables">Gráfico de variables</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_var</span>(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  modelo_pca,</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.var =</span> <span class="st">"contrib"</span>,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">gradient.cols =</span> <span class="fu">c</span>(<span class="st">"#00AFBB"</span>, <span class="st">"#E7B800"</span>, <span class="st">"#FC4E07"</span>),</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">repel =</span> <span class="cn">TRUE</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="interpretación-del-gráfico-de-variables" class="level3">
+<h3 class="anchored" data-anchor-id="interpretación-del-gráfico-de-variables">Interpretación del gráfico de variables</h3>
+<p>El gráfico muestra una relación positiva entre la pobreza y el desempleo, mientras que estas variables presentan una relación negativa con la cobertura educativa, el acceso a la salud, los servicios públicos y la inversión social.</p>
+<p>El primer componente principal puede interpretarse como un indicador de vulnerabilidad socioeconómica municipal.</p>
+<p>Desde la Administración Pública, este análisis permite identificar patrones que pueden orientar la priorización de recursos y la formulación de políticas públicas.</p>
+<p>Es importante aclarar que estos resultados corresponden a una base de datos simulada con fines académicos.</p>
+</section>
+<section id="gráfico-de-individuos" class="level3">
+<h3 class="anchored" data-anchor-id="gráfico-de-individuos">Gráfico de individuos</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  modelo_pca,</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">geom.ind =</span> <span class="st">"point"</span>,</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.ind =</span> <span class="st">"cos2"</span>,</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">gradient.cols =</span> <span class="fu">c</span>(<span class="st">"#00AFBB"</span>, <span class="st">"#E7B800"</span>, <span class="st">"#FC4E07"</span>),</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">repel =</span> <span class="cn">TRUE</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="interpretación-del-gráfico-de-individuos" class="level3">
+<h3 class="anchored" data-anchor-id="interpretación-del-gráfico-de-individuos">Interpretación del gráfico de individuos</h3>
+<p>Cada punto representa un municipio de la base de datos simulada. Los municipios que se encuentran cerca presentan características socioeconómicas similares.</p>
+<p>Los municipios ubicados hacia la derecha tienden a presentar mayores niveles de pobreza y desempleo, mientras que los ubicados hacia la izquierda tienden a presentar mejores condiciones de cobertura y acceso a servicios.</p>
+<p>Los colores indican la calidad de representación de cada municipio en los dos primeros componentes principales. Los tonos rojos representan una mayor calidad de representación y los azules una menor.</p>
+<p>Desde la Administración Pública, este análisis permite comprender las diferencias territoriales y orientar la priorización de la inversión social.</p>
+</section>
+<section id="biplot-de-componentes-principales" class="level3">
+<h3 class="anchored" data-anchor-id="biplot-de-componentes-principales">Biplot de componentes principales</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_biplot</span>(</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  modelo_pca,</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">repel =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.var =</span> <span class="st">"red"</span>,</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.ind =</span> <span class="st">"steelblue"</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="interpretación-del-biplot" class="level3">
+<h3 class="anchored" data-anchor-id="interpretación-del-biplot">Interpretación del Biplot</h3>
+<p>El Biplot permite observar de manera conjunta los municipios y los indicadores socioeconómicos.</p>
+<p>Los municipios 6, 15, 67 y 91 se encuentran hacia el lado positivo del primer componente, asociado con mayores niveles de pobreza y desempleo.</p>
+<p>Por otra parte, los municipios 77, 90 y 68 se encuentran hacia el lado negativo, asociado con mejores condiciones de cobertura y acceso a servicios.</p>
+<p>Los dos primeros componentes explican aproximadamente el 80.6% de la variabilidad total.</p>
+<p>Este ejercicio permite comprender cómo el ACP puede apoyar la identificación de desigualdades territoriales y la toma de decisiones en la Administración Pública, teniendo presente que los datos utilizados son simulados.</p>
+</section>
+</section>
+<section id="puntuaciones-de-los-municipios" class="level2">
+<h2 class="anchored" data-anchor-id="puntuaciones-de-los-municipios">Puntuaciones de los municipios</h2>
+<section id="obtener-puntuaciones" class="level3">
+<h3 class="anchored" data-anchor-id="obtener-puntuaciones">Obtener puntuaciones</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>puntuaciones <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(modelo_pca<span class="sc">$</span>x)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>puntuaciones<span class="sc">$</span>municipio <span class="ot">&lt;-</span> datos_municipios<span class="sc">$</span>municipio</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(puntuaciones)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          PC1         PC2        PC3         PC4        PC5        PC6
+1 -1.54689018  0.87435911 -0.2329454 -0.88645518  0.5669269  0.5857441
+2  2.06592447 -0.41297706 -0.3670754  0.21590266 -0.2783849  0.2108348
+3 -0.04714861 -0.07542297  0.4966388  0.09258111  0.2932983 -0.2526647
+4 -0.08800447 -0.20565648  0.3708307 -1.32194565 -0.4062419  0.2361362
+5  1.69945599 -0.03265056  0.2841012 -0.14159910  0.4185459 -0.5479961
+6  5.67761592 -1.00696444  0.6125452  0.77501251  0.5704101 -0.2113485
+         PC7     municipio
+1  0.1597127 Municipio 001
+2 -0.1743070 Municipio 002
+3 -0.3159914 Municipio 003
+4 -0.6259929 Municipio 004
+5  0.1766359 Municipio 005
+6  0.5215960 Municipio 006</code></pre>
+</div>
+</div>
+</section>
+<section id="interpretación-de-las-puntuaciones" class="level3">
+<h3 class="anchored" data-anchor-id="interpretación-de-las-puntuaciones">Interpretación de las puntuaciones</h3>
+<p>Las puntuaciones permiten identificar la posición de cada municipio dentro de los componentes principales.</p>
+<p>Por ejemplo, el municipio 6 presenta una puntuación de 5.68 en el primer componente, lo que indica una tendencia hacia condiciones de mayor vulnerabilidad socioeconómica.</p>
+<p>Por el contrario, el municipio 1 presenta una puntuación de -1.55, asociada con condiciones relativamente más favorables.</p>
+<p>Estas puntuaciones permiten comparar los municipios simulados y reconocer sus diferencias territoriales.</p>
+</section>
+<section id="ordenamiento-de-los-municipios-según-pc1" class="level3">
+<h3 class="anchored" data-anchor-id="ordenamiento-de-los-municipios-según-pc1">Ordenamiento de los municipios según PC1</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>puntuaciones <span class="sc">%&gt;%</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(municipio, PC1) <span class="sc">%&gt;%</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(PC1)) <span class="sc">%&gt;%</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       municipio      PC1
+1  Municipio 006 5.677616
+2  Municipio 015 5.438143
+3  Municipio 091 4.705379
+4  Municipio 067 4.620171
+5  Municipio 095 4.329051
+6  Municipio 084 3.550984
+7  Municipio 083 3.174473
+8  Municipio 065 2.989832
+9  Municipio 097 2.605563
+10 Municipio 043 2.476693</code></pre>
+</div>
+</div>
+</section>
+<section id="interpretación-del-ordenamiento" class="level3">
+<h3 class="anchored" data-anchor-id="interpretación-del-ordenamiento">Interpretación del ordenamiento</h3>
+<p>Los resultados muestran que los municipios 006, 015 y 091 presentan las mayores puntuaciones en el primer componente principal, con valores de 5.68, 5.44 y 4.71, respectivamente.</p>
+<p>Estos municipios simulados presentan una tendencia hacia mayores condiciones de vulnerabilidad socioeconómica.</p>
+<p>Desde la Administración Pública, este tipo de análisis puede servir como herramienta de apoyo para identificar territorios que requieren mayor atención institucional y priorización de recursos públicos.</p>
+</section>
+<section id="municipios-con-menores-puntuaciones-en-pc1" class="level3">
+<h3 class="anchored" data-anchor-id="municipios-con-menores-puntuaciones-en-pc1">Municipios con menores puntuaciones en PC1</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>puntuaciones <span class="sc">%&gt;%</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(municipio, PC1, PC2) <span class="sc">%&gt;%</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(PC1) <span class="sc">%&gt;%</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       municipio       PC1          PC2
+1  Municipio 077 -5.487912 -0.504903674
+2  Municipio 030 -4.496606 -0.658979401
+3  Municipio 090 -4.427939 -0.869570016
+4  Municipio 026 -4.203130 -0.274402247
+5  Municipio 092 -4.099464  0.437971908
+6  Municipio 082 -4.070847  0.006413076
+7  Municipio 027 -3.630034 -0.188406359
+8  Municipio 094 -3.387264  0.667494438
+9  Municipio 068 -3.243774 -0.773750828
+10 Municipio 046 -3.198769 -0.605503156</code></pre>
+</div>
+</div>
+</section>
+<section id="interpretación-de-las-puntuaciones-bajas" class="level3">
+<h3 class="anchored" data-anchor-id="interpretación-de-las-puntuaciones-bajas">Interpretación de las puntuaciones bajas</h3>
+<p>Los municipios 077, 030 y 090 presentan las menores puntuaciones en el primer componente principal. En este ejercicio simulado, estos municipios se asocian con mejores condiciones de cobertura de servicios públicos, educación, salud e inversión social, así como menores niveles de pobreza y desempleo.</p>
+<p>Esta comparación permite identificar diferencias entre los territorios y comprender cómo el análisis de componentes principales puede apoyar la toma de decisiones en la planeación territorial.</p>
+</section>
+</section>
+<section id="cargas-de-los-dos-primeros-componentes-principales" class="level2">
+<h2 class="anchored" data-anchor-id="cargas-de-los-dos-primeros-componentes-principales">Cargas de los dos primeros componentes principales</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(modelo_pca<span class="sc">$</span>rotation[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="dv">3</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                            PC1    PC2
+pobreza                   0.394  0.170
+cobertura_educativa      -0.383 -0.214
+cobertura_acueducto      -0.386 -0.075
+cobertura_alcantarillado -0.359  0.585
+acceso_salud             -0.372 -0.444
+desempleo                 0.386  0.203
+inversion_social         -0.364  0.582</code></pre>
+</div>
+</div>
+<section id="interpretación-del-primer-componente-principal-pc1" class="level3">
+<h3 class="anchored" data-anchor-id="interpretación-del-primer-componente-principal-pc1">Interpretación del primer componente principal (PC1)</h3>
+<p>El primer componente principal explica el 74.1% de la variabilidad de los datos. Se observa que la pobreza y el desempleo tienen valores positivos, mientras que la cobertura educativa, el acueducto, el alcantarillado, el acceso a la salud y la inversión social presentan valores negativos.</p>
+<p>Por lo tanto, este componente permite diferenciar los municipios simulados según sus condiciones de bienestar y vulnerabilidad socioeconómica.</p>
+</section>
+<section id="interpretación-del-segundo-componente-principal-pc2" class="level3">
+<h3 class="anchored" data-anchor-id="interpretación-del-segundo-componente-principal-pc2">Interpretación del segundo componente principal (PC2)</h3>
+<p>El segundo componente principal explica el 6.5% de la variabilidad. Las variables con mayores cargas positivas son la cobertura de alcantarillado y la inversión social, mientras que el acceso a la salud presenta la mayor carga negativa.</p>
+<p>Este componente permite identificar diferencias adicionales relacionadas con la infraestructura, la inversión social y el acceso a los servicios de salud.</p>
+<p>En conjunto, los dos primeros componentes explican aproximadamente el 80.6% de la variabilidad total de los datos.</p>
+</section>
+</section>
+<section id="conclusiones" class="level2">
+<h2 class="anchored" data-anchor-id="conclusiones">Conclusiones</h2>
+<p>El análisis de componentes principales permitió reducir siete indicadores municipales a dos componentes que explican aproximadamente el 80.6% de la variabilidad total de los datos.</p>
+<p>Mediante este ejercicio se logró identificar la relación entre la pobreza, el desempleo, la cobertura de servicios públicos, la educación, la salud y la inversión social.</p>
+<p>Desde la Administración Pública Territorial, esta herramienta puede facilitar la identificación de necesidades, la priorización de recursos públicos y la formulación de políticas públicas orientadas a disminuir las desigualdades territoriales.</p>
+<p>Es importante aclarar que la base de datos utilizada corresponde a 100 municipios simulados con fines académicos. Por lo tanto, los resultados no representan las condiciones reales de ningún municipio colombiano, pero permiten comprender la aplicación de esta metodología en la gestión pública territorial.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

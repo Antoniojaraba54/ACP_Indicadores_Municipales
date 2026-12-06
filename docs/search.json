@@ -1,0 +1,156 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "",
+    "text": "El presente trabajo tiene como finalidad aplicar el Análisis de Componentes Principales (ACP) en el contexto de la Administración Pública, con el propósito de comprender cómo esta técnica estadística permite reducir la cantidad de variables, identificar patrones y facilitar la interpretación de indicadores municipales para la toma de decisiones.\nEl desarrollo del trabajo comprende una actividad conceptual y un ejercicio práctico mediante el uso de RStudio."
+  },
+  {
+    "objectID": "index.html#en-qué-consiste-el-acp",
+    "href": "index.html#en-qué-consiste-el-acp",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "1. ¿En qué consiste el ACP?",
+    "text": "1. ¿En qué consiste el ACP?\nEs una técnica estadística que permite resumir muchas variables en pocos componentes, conservando la mayor cantidad posible de información."
+  },
+  {
+    "objectID": "index.html#para-qué-reducir-las-dimensiones",
+    "href": "index.html#para-qué-reducir-las-dimensiones",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "2. ¿Para qué reducir las dimensiones?",
+    "text": "2. ¿Para qué reducir las dimensiones?\nPara facilitar el análisis, evitar información repetida y comprender mejor las diferencias entre los datos."
+  },
+  {
+    "objectID": "index.html#diferencia-entre-variables-originales-y-componentes-principales",
+    "href": "index.html#diferencia-entre-variables-originales-y-componentes-principales",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "3. Diferencia entre variables originales y componentes principales",
+    "text": "3. Diferencia entre variables originales y componentes principales\nUna variable original es un dato que medimos directamente, como la pobreza o el desempleo. Un componente principal combina varias variables mediante un procedimiento matemático."
+  },
+  {
+    "objectID": "index.html#qué-indican-los-valores-propios",
+    "href": "index.html#qué-indican-los-valores-propios",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "4. ¿Qué indican los valores propios?",
+    "text": "4. ¿Qué indican los valores propios?\nIndican cuánta variabilidad recoge cada componente principal."
+  },
+  {
+    "objectID": "index.html#cómo-obtener-la-proporción-de-varianza-explicada",
+    "href": "index.html#cómo-obtener-la-proporción-de-varianza-explicada",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "5. ¿Cómo obtener la proporción de varianza explicada?",
+    "text": "5. ¿Cómo obtener la proporción de varianza explicada?\nSe divide el valor propio del componente entre la suma de todos los valores propios. Para expresarlo en porcentaje se multiplica por 100."
+  },
+  {
+    "objectID": "index.html#cómo-se-interpretan-las-cargas",
+    "href": "index.html#cómo-se-interpretan-las-cargas",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "6. ¿Cómo se interpretan las cargas?",
+    "text": "6. ¿Cómo se interpretan las cargas?\nPermiten conocer el peso y la dirección de cada variable dentro de un componente."
+  },
+  {
+    "objectID": "index.html#qué-significan-las-puntuaciones",
+    "href": "index.html#qué-significan-las-puntuaciones",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "7. ¿Qué significan las puntuaciones?",
+    "text": "7. ¿Qué significan las puntuaciones?\nSon los resultados individuales de cada observación en los nuevos componentes. Por ejemplo, permiten comparar los perfiles de diferentes municipios."
+  },
+  {
+    "objectID": "index.html#para-qué-estandarizar-las-variables",
+    "href": "index.html#para-qué-estandarizar-las-variables",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "8. ¿Para qué estandarizar las variables?",
+    "text": "8. ¿Para qué estandarizar las variables?\nPara evitar que indicadores como la inversión en pesos tengan una influencia excesiva frente a otros medidos en porcentajes."
+  },
+  {
+    "objectID": "index.html#para-qué-sirve-el-gráfico-de-sedimentación",
+    "href": "index.html#para-qué-sirve-el-gráfico-de-sedimentación",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "9. ¿Para qué sirve el gráfico de sedimentación?",
+    "text": "9. ¿Para qué sirve el gráfico de sedimentación?\nMuestra los valores propios ordenados y ayuda a decidir cuántos componentes conservar."
+  },
+  {
+    "objectID": "index.html#por-qué-el-acp-no-demuestra-causalidad",
+    "href": "index.html#por-qué-el-acp-no-demuestra-causalidad",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "10. ¿Por qué el ACP no demuestra causalidad?",
+    "text": "10. ¿Por qué el ACP no demuestra causalidad?\nPorque identifica patrones y asociaciones estadísticas, pero no demuestra que una variable sea la causa de otra. # 15.2. PCA de indicadores municipales"
+  },
+  {
+    "objectID": "index.html#preparación-del-entorno-de-trabajo",
+    "href": "index.html#preparación-del-entorno-de-trabajo",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "Preparación del entorno de trabajo",
+    "text": "Preparación del entorno de trabajo\n\nlibrary(tidyverse)\n\n── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.2.1     ✔ readr     2.2.0\n✔ forcats   1.0.1     ✔ stringr   1.6.0\n✔ ggplot2   4.0.4     ✔ tibble    3.3.1\n✔ lubridate 1.9.5     ✔ tidyr     1.3.2\n✔ purrr     1.2.2     \n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::filter() masks stats::filter()\n✖ dplyr::lag()    masks stats::lag()\nℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors\n\nlibrary(factoextra)\n\nWelcome to factoextra!\nWant to learn more? See two factoextra-related books at https://www.datanovia.com/library/principal-component-methods\n\nlibrary(corrplot)\n\ncorrplot 0.95 loaded"
+  },
+  {
+    "objectID": "index.html#construcción-de-la-base-de-datos",
+    "href": "index.html#construcción-de-la-base-de-datos",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "Construcción de la base de datos",
+    "text": "Construcción de la base de datos\n\nset.seed(2026)\n\nn &lt;- 100\n\ncondicion &lt;- rnorm(n)\n\ndatos_municipios &lt;- tibble(\n  municipio = paste(\"Municipio\", sprintf(\"%03d\", 1:n)),\n  pobreza = 28 - 8 * condicion + rnorm(n, 0, 4),\n  cobertura_educativa = 78 + 6 * condicion + rnorm(n, 0, 4),\n  cobertura_acueducto = 70 + 10 * condicion + rnorm(n, 0, 6),\n  cobertura_alcantarillado = 62 + 11 * condicion + rnorm(n, 0, 7),\n  acceso_salud = 76 + 5 * condicion + rnorm(n, 0, 4),\n  desempleo = 12 - 2.5 * condicion + rnorm(n, 0, 1.8),\n  inversion_social = 650 + 100 * condicion + rnorm(n, 0, 80)\n) %&gt;%\n  mutate(\n    across(\n      c(pobreza, cobertura_educativa, cobertura_acueducto,\n        cobertura_alcantarillado, acceso_salud, desempleo),\n      ~ pmin(pmax(.x, 0), 100)\n    ),\n    inversion_social = pmax(inversion_social, 50)\n  )\n\nhead(datos_municipios)\n\n# A tibble: 6 × 8\n  municipio     pobreza cobertura_educativa cobertura_acueducto\n  &lt;chr&gt;           &lt;dbl&gt;               &lt;dbl&gt;               &lt;dbl&gt;\n1 Municipio 001    28.7                79.4                74.3\n2 Municipio 002    34.7                73.4                58.1\n3 Municipio 003    26.0                77.9                66.2\n4 Municipio 004    24.2                70.1                74.9\n5 Municipio 005    37.3                72.8                58.3\n6 Municipio 006    50.4                70.0                40.3\n# ℹ 4 more variables: cobertura_alcantarillado &lt;dbl&gt;, acceso_salud &lt;dbl&gt;,\n#   desempleo &lt;dbl&gt;, inversion_social &lt;dbl&gt;"
+  },
+  {
+    "objectID": "index.html#exploración-inicial-de-los-datos",
+    "href": "index.html#exploración-inicial-de-los-datos",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "Exploración inicial de los datos",
+    "text": "Exploración inicial de los datos\n\nglimpse(datos_municipios)\n\nRows: 100\nColumns: 8\n$ municipio                &lt;chr&gt; \"Municipio 001\", \"Municipio 002\", \"Municipio …\n$ pobreza                  &lt;dbl&gt; 28.70035, 34.66215, 25.97496, 24.23139, 37.31…\n$ cobertura_educativa      &lt;dbl&gt; 79.39543, 73.35622, 77.91802, 70.06366, 72.84…\n$ cobertura_acueducto      &lt;dbl&gt; 74.31434, 58.10538, 66.24349, 74.90147, 58.29…\n$ cobertura_alcantarillado &lt;dbl&gt; 77.08473, 53.99237, 56.13593, 59.73648, 48.30…\n$ acceso_salud             &lt;dbl&gt; 83.30137, 71.92303, 75.54246, 80.86250, 72.48…\n$ desempleo                &lt;dbl&gt; 12.430376, 14.378584, 11.657826, 13.132779, 1…\n$ inversion_social         &lt;dbl&gt; 793.1361, 488.3714, 686.9882, 654.6323, 626.8…\n\nsummary(datos_municipios)\n\n     municipio      pobreza       cobertura_educativa cobertura_acueducto\n Length   :100   Min.   : 3.569   Min.   :61.30       Min.   :32.46      \n N.unique :100   1st Qu.:22.519   1st Qu.:72.76       1st Qu.:59.27      \n N.blank  :  0   Median :28.885   Median :77.27       Median :68.17      \n Min.nchar: 13   Mean   :29.270   Mean   :77.82       Mean   :68.56      \n Max.nchar: 13   3rd Qu.:36.665   3rd Qu.:82.59       3rd Qu.:76.40      \n                 Max.   :50.376   Max.   :94.05       Max.   :97.21      \n cobertura_alcantarillado  acceso_salud     desempleo      inversion_social\n Min.   :20.32            Min.   :62.56   Min.   : 4.146   Min.   :278.5   \n 1st Qu.:54.12            1st Qu.:72.38   1st Qu.: 9.759   1st Qu.:576.0   \n Median :62.84            Median :75.67   Median :12.088   Median :654.5   \n Mean   :61.91            Mean   :76.11   Mean   :11.910   Mean   :645.6   \n 3rd Qu.:69.93            3rd Qu.:80.72   3rd Qu.:14.156   3rd Qu.:718.2   \n Max.   :90.70            Max.   :92.06   Max.   :18.310   Max.   :859.8   \n\ncolSums(is.na(datos_municipios))\n\n               municipio                  pobreza      cobertura_educativa \n                       0                        0                        0 \n     cobertura_acueducto cobertura_alcantarillado             acceso_salud \n                       0                        0                        0 \n               desempleo         inversion_social \n                       0                        0"
+  },
+  {
+    "objectID": "index.html#selección-de-variables",
+    "href": "index.html#selección-de-variables",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "Selección de variables",
+    "text": "Selección de variables\n\nindicadores &lt;- datos_municipios %&gt;%\n  select(\n    pobreza,\n    cobertura_educativa,\n    cobertura_acueducto,\n    cobertura_alcantarillado,\n    acceso_salud,\n    desempleo,\n    inversion_social\n  )"
+  },
+  {
+    "objectID": "index.html#matriz-de-correlaciones",
+    "href": "index.html#matriz-de-correlaciones",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "Matriz de correlaciones",
+    "text": "Matriz de correlaciones\n\nmatriz_cor &lt;- cor(indicadores)\n\nround(matriz_cor, 2)\n\n                         pobreza cobertura_educativa cobertura_acueducto\npobreza                     1.00               -0.77               -0.78\ncobertura_educativa        -0.77                1.00                0.72\ncobertura_acueducto        -0.78                0.72                1.00\ncobertura_alcantarillado   -0.66                0.66                0.65\nacceso_salud               -0.73                0.71                0.71\ndesempleo                   0.76               -0.74               -0.73\ninversion_social           -0.70                0.66                0.70\n                         cobertura_alcantarillado acceso_salud desempleo\npobreza                                     -0.66        -0.73      0.76\ncobertura_educativa                          0.66         0.71     -0.74\ncobertura_acueducto                          0.65         0.71     -0.73\ncobertura_alcantarillado                     1.00         0.62     -0.68\nacceso_salud                                 0.62         1.00     -0.73\ndesempleo                                   -0.68        -0.73      1.00\ninversion_social                             0.68         0.61     -0.66\n                         inversion_social\npobreza                             -0.70\ncobertura_educativa                  0.66\ncobertura_acueducto                  0.70\ncobertura_alcantarillado             0.68\nacceso_salud                         0.61\ndesempleo                           -0.66\ninversion_social                     1.00\n\ncorrplot(\n  matriz_cor,\n  method = \"color\",\n  type = \"upper\",\n  addCoef.col = \"black\",\n  tl.col = \"black\",\n  tl.srt = 45\n)\n\n\n\n\n\n\n\n\n\nInterpretación de la matriz de correlaciones\nLos resultados permiten observar que los municipios simulados con mayores niveles de pobreza tienden a presentar menores coberturas en educación, acueducto, alcantarillado y acceso a la salud.\nTambién se evidencia una relación positiva entre la pobreza y el desempleo, con una correlación de 0.76.\nDesde la Administración Pública, estas relaciones permiten comprender que las necesidades de los municipios están relacionadas entre sí y que resulta importante analizarlas de manera integral para orientar la inversión social y la toma de decisiones.\nLas correlaciones encontradas justifican la aplicación del Análisis de Componentes Principales, debido a que existe información relacionada entre los diferentes indicadores."
+  },
+  {
+    "objectID": "index.html#aplicación-del-análisis-de-componentes-principales",
+    "href": "index.html#aplicación-del-análisis-de-componentes-principales",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "Aplicación del Análisis de Componentes Principales",
+    "text": "Aplicación del Análisis de Componentes Principales\n\nEstandarización y ajuste del modelo\n\nmodelo_pca &lt;- prcomp(\n  indicadores,\n  center = TRUE,\n  scale. = TRUE\n)\n\nmodelo_pca\n\nStandard deviations (1, .., p=7):\n[1] 2.2780403 0.6743171 0.5930676 0.5353798 0.5148969 0.5007894 0.4489537\n\nRotation (n x k) = (7 x 7):\n                                PC1         PC2          PC3         PC4\npobreza                   0.3941441  0.16954794 -0.272242271 -0.17128666\ncobertura_educativa      -0.3834682 -0.21433731 -0.004933774  0.69274787\ncobertura_acueducto      -0.3859083 -0.07537188  0.388282454 -0.21415350\ncobertura_alcantarillado -0.3591759  0.58524192 -0.642463249  0.03001803\nacceso_salud             -0.3723636 -0.44434686 -0.282915943 -0.62783722\ndesempleo                 0.3857820  0.20270772  0.238070713 -0.11111723\ninversion_social         -0.3635762  0.58188438  0.474993071 -0.19357647\n                                PC5         PC6         PC7\npobreza                   0.1882721 -0.09186883  0.81765683\ncobertura_educativa       0.3467761  0.31474309  0.32828472\ncobertura_acueducto      -0.6387308  0.18608752  0.45405202\ncobertura_alcantarillado -0.2398108  0.22732860 -0.07507964\nacceso_salud              0.3717642  0.22642561 -0.01424826\ndesempleo                 0.1012834  0.84900614 -0.09993678\ninversion_social          0.4799445 -0.18468909  0.04093755\n\n\n\n\nVarianza explicada por los componentes\n\nsummary(modelo_pca)\n\nImportance of components:\n                          PC1     PC2     PC3     PC4     PC5     PC6     PC7\nStandard deviation     2.2780 0.67432 0.59307 0.53538 0.51490 0.50079 0.44895\nProportion of Variance 0.7413 0.06496 0.05025 0.04095 0.03787 0.03583 0.02879\nCumulative Proportion  0.7413 0.80631 0.85656 0.89750 0.93538 0.97121 1.00000\n\n\n\n\nValores propios\n\nvalores_propios &lt;- modelo_pca$sdev^2\n\nvalores_propios\n\n[1] 5.1894674 0.4547036 0.3517292 0.2866316 0.2651188 0.2507900 0.2015594\n\n\n\n\nGráfico de sedimentación\n\nfviz_eig(\n  modelo_pca,\n  addlabels = TRUE,\n  ylim = c(0, 100)\n)\n\n\n\n\n\n\n\n\n\n\nInterpretación del gráfico de sedimentación\nEl primer componente principal explica el 74.1% de la varianza total, mientras que el segundo componente explica el 6.5%.\nEn conjunto, los dos primeros componentes explican aproximadamente el 80.6% de la variabilidad de los indicadores municipales.\nSegún el criterio de Kaiser, solamente el primer componente presenta un valor propio superior a uno. Sin embargo, se pueden conservar dos componentes si se busca superar el 80% de varianza acumulada y facilitar la representación gráfica.\nDesde la Administración Pública, esta reducción permite simplificar el análisis de los indicadores municipales y facilitar la identificación de patrones sociales y económicos."
+  },
+  {
+    "objectID": "index.html#interpretación-de-los-componentes-principales",
+    "href": "index.html#interpretación-de-los-componentes-principales",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "Interpretación de los componentes principales",
+    "text": "Interpretación de los componentes principales\n\nGráfico de variables\n\nfviz_pca_var(\n  modelo_pca,\n  col.var = \"contrib\",\n  gradient.cols = c(\"#00AFBB\", \"#E7B800\", \"#FC4E07\"),\n  repel = TRUE\n)\n\n\n\n\n\n\n\n\n\n\nInterpretación del gráfico de variables\nEl gráfico muestra una relación positiva entre la pobreza y el desempleo, mientras que estas variables presentan una relación negativa con la cobertura educativa, el acceso a la salud, los servicios públicos y la inversión social.\nEl primer componente principal puede interpretarse como un indicador de vulnerabilidad socioeconómica municipal.\nDesde la Administración Pública, este análisis permite identificar patrones que pueden orientar la priorización de recursos y la formulación de políticas públicas.\nEs importante aclarar que estos resultados corresponden a una base de datos simulada con fines académicos.\n\n\nGráfico de individuos\n\nfviz_pca_ind(\n  modelo_pca,\n  geom.ind = \"point\",\n  col.ind = \"cos2\",\n  gradient.cols = c(\"#00AFBB\", \"#E7B800\", \"#FC4E07\"),\n  repel = TRUE\n)\n\n\n\n\n\n\n\n\n\n\nInterpretación del gráfico de individuos\nCada punto representa un municipio de la base de datos simulada. Los municipios que se encuentran cerca presentan características socioeconómicas similares.\nLos municipios ubicados hacia la derecha tienden a presentar mayores niveles de pobreza y desempleo, mientras que los ubicados hacia la izquierda tienden a presentar mejores condiciones de cobertura y acceso a servicios.\nLos colores indican la calidad de representación de cada municipio en los dos primeros componentes principales. Los tonos rojos representan una mayor calidad de representación y los azules una menor.\nDesde la Administración Pública, este análisis permite comprender las diferencias territoriales y orientar la priorización de la inversión social.\n\n\nBiplot de componentes principales\n\nfviz_pca_biplot(\n  modelo_pca,\n  repel = TRUE,\n  col.var = \"red\",\n  col.ind = \"steelblue\"\n)\n\n\n\n\n\n\n\n\n\n\nInterpretación del Biplot\nEl Biplot permite observar de manera conjunta los municipios y los indicadores socioeconómicos.\nLos municipios 6, 15, 67 y 91 se encuentran hacia el lado positivo del primer componente, asociado con mayores niveles de pobreza y desempleo.\nPor otra parte, los municipios 77, 90 y 68 se encuentran hacia el lado negativo, asociado con mejores condiciones de cobertura y acceso a servicios.\nLos dos primeros componentes explican aproximadamente el 80.6% de la variabilidad total.\nEste ejercicio permite comprender cómo el ACP puede apoyar la identificación de desigualdades territoriales y la toma de decisiones en la Administración Pública, teniendo presente que los datos utilizados son simulados."
+  },
+  {
+    "objectID": "index.html#puntuaciones-de-los-municipios",
+    "href": "index.html#puntuaciones-de-los-municipios",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "Puntuaciones de los municipios",
+    "text": "Puntuaciones de los municipios\n\nObtener puntuaciones\n\npuntuaciones &lt;- as.data.frame(modelo_pca$x)\n\npuntuaciones$municipio &lt;- datos_municipios$municipio\n\nhead(puntuaciones)\n\n          PC1         PC2        PC3         PC4        PC5        PC6\n1 -1.54689018  0.87435911 -0.2329454 -0.88645518  0.5669269  0.5857441\n2  2.06592447 -0.41297706 -0.3670754  0.21590266 -0.2783849  0.2108348\n3 -0.04714861 -0.07542297  0.4966388  0.09258111  0.2932983 -0.2526647\n4 -0.08800447 -0.20565648  0.3708307 -1.32194565 -0.4062419  0.2361362\n5  1.69945599 -0.03265056  0.2841012 -0.14159910  0.4185459 -0.5479961\n6  5.67761592 -1.00696444  0.6125452  0.77501251  0.5704101 -0.2113485\n         PC7     municipio\n1  0.1597127 Municipio 001\n2 -0.1743070 Municipio 002\n3 -0.3159914 Municipio 003\n4 -0.6259929 Municipio 004\n5  0.1766359 Municipio 005\n6  0.5215960 Municipio 006\n\n\n\n\nInterpretación de las puntuaciones\nLas puntuaciones permiten identificar la posición de cada municipio dentro de los componentes principales.\nPor ejemplo, el municipio 6 presenta una puntuación de 5.68 en el primer componente, lo que indica una tendencia hacia condiciones de mayor vulnerabilidad socioeconómica.\nPor el contrario, el municipio 1 presenta una puntuación de -1.55, asociada con condiciones relativamente más favorables.\nEstas puntuaciones permiten comparar los municipios simulados y reconocer sus diferencias territoriales.\n\n\nOrdenamiento de los municipios según PC1\n\npuntuaciones %&gt;%\n  select(municipio, PC1) %&gt;%\n  arrange(desc(PC1)) %&gt;%\n  head(10)\n\n       municipio      PC1\n1  Municipio 006 5.677616\n2  Municipio 015 5.438143\n3  Municipio 091 4.705379\n4  Municipio 067 4.620171\n5  Municipio 095 4.329051\n6  Municipio 084 3.550984\n7  Municipio 083 3.174473\n8  Municipio 065 2.989832\n9  Municipio 097 2.605563\n10 Municipio 043 2.476693\n\n\n\n\nInterpretación del ordenamiento\nLos resultados muestran que los municipios 006, 015 y 091 presentan las mayores puntuaciones en el primer componente principal, con valores de 5.68, 5.44 y 4.71, respectivamente.\nEstos municipios simulados presentan una tendencia hacia mayores condiciones de vulnerabilidad socioeconómica.\nDesde la Administración Pública, este tipo de análisis puede servir como herramienta de apoyo para identificar territorios que requieren mayor atención institucional y priorización de recursos públicos.\n\n\nMunicipios con menores puntuaciones en PC1\n\npuntuaciones %&gt;%\n  select(municipio, PC1, PC2) %&gt;%\n  arrange(PC1) %&gt;%\n  head(10)\n\n       municipio       PC1          PC2\n1  Municipio 077 -5.487912 -0.504903674\n2  Municipio 030 -4.496606 -0.658979401\n3  Municipio 090 -4.427939 -0.869570016\n4  Municipio 026 -4.203130 -0.274402247\n5  Municipio 092 -4.099464  0.437971908\n6  Municipio 082 -4.070847  0.006413076\n7  Municipio 027 -3.630034 -0.188406359\n8  Municipio 094 -3.387264  0.667494438\n9  Municipio 068 -3.243774 -0.773750828\n10 Municipio 046 -3.198769 -0.605503156\n\n\n\n\nInterpretación de las puntuaciones bajas\nLos municipios 077, 030 y 090 presentan las menores puntuaciones en el primer componente principal. En este ejercicio simulado, estos municipios se asocian con mejores condiciones de cobertura de servicios públicos, educación, salud e inversión social, así como menores niveles de pobreza y desempleo.\nEsta comparación permite identificar diferencias entre los territorios y comprender cómo el análisis de componentes principales puede apoyar la toma de decisiones en la planeación territorial."
+  },
+  {
+    "objectID": "index.html#cargas-de-los-dos-primeros-componentes-principales",
+    "href": "index.html#cargas-de-los-dos-primeros-componentes-principales",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "Cargas de los dos primeros componentes principales",
+    "text": "Cargas de los dos primeros componentes principales\n\nround(modelo_pca$rotation[, 1:2], 3)\n\n                            PC1    PC2\npobreza                   0.394  0.170\ncobertura_educativa      -0.383 -0.214\ncobertura_acueducto      -0.386 -0.075\ncobertura_alcantarillado -0.359  0.585\nacceso_salud             -0.372 -0.444\ndesempleo                 0.386  0.203\ninversion_social         -0.364  0.582\n\n\n\nInterpretación del primer componente principal (PC1)\nEl primer componente principal explica el 74.1% de la variabilidad de los datos. Se observa que la pobreza y el desempleo tienen valores positivos, mientras que la cobertura educativa, el acueducto, el alcantarillado, el acceso a la salud y la inversión social presentan valores negativos.\nPor lo tanto, este componente permite diferenciar los municipios simulados según sus condiciones de bienestar y vulnerabilidad socioeconómica.\n\n\nInterpretación del segundo componente principal (PC2)\nEl segundo componente principal explica el 6.5% de la variabilidad. Las variables con mayores cargas positivas son la cobertura de alcantarillado y la inversión social, mientras que el acceso a la salud presenta la mayor carga negativa.\nEste componente permite identificar diferencias adicionales relacionadas con la infraestructura, la inversión social y el acceso a los servicios de salud.\nEn conjunto, los dos primeros componentes explican aproximadamente el 80.6% de la variabilidad total de los datos."
+  },
+  {
+    "objectID": "index.html#conclusiones",
+    "href": "index.html#conclusiones",
+    "title": "ANÁLISIS DE COMPONENTES PRINCIPALES (ACP)",
+    "section": "Conclusiones",
+    "text": "Conclusiones\nEl análisis de componentes principales permitió reducir siete indicadores municipales a dos componentes que explican aproximadamente el 80.6% de la variabilidad total de los datos.\nMediante este ejercicio se logró identificar la relación entre la pobreza, el desempleo, la cobertura de servicios públicos, la educación, la salud y la inversión social.\nDesde la Administración Pública Territorial, esta herramienta puede facilitar la identificación de necesidades, la priorización de recursos públicos y la formulación de políticas públicas orientadas a disminuir las desigualdades territoriales.\nEs importante aclarar que la base de datos utilizada corresponde a 100 municipios simulados con fines académicos. Por lo tanto, los resultados no representan las condiciones reales de ningún municipio colombiano, pero permiten comprender la aplicación de esta metodología en la gestión pública territorial."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\n\n1 + 1\n\n[1] 2"
+  }
+]
